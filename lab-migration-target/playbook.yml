@@ -1,0 +1,18 @@
+---
+- name: Bootstrap and Secure Post-Migration Workload
+  hosts: all
+  become: true  # Instructs Ansible to elevate permissions via sudo
+  gather_facts: no
+
+  tasks:
+    - name: Ensure the latest security configurations are running via APT/YUM
+      package:
+        name: apache2  # For CentOS/RHEL style targets, change to 'apache2' if Ubuntu/Debian
+        state: latest
+
+    - name: Modify SSH configuration to prevent root access exposure
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^PermitRootLogin'
+        line: 'PermitRootLogin no'
+        state: present

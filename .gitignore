@@ -1,0 +1,20 @@
+# --- SSH & Private Keys ---
+*.pem
+migration-ssh-key.pem
+
+# --- Terraform State & Cache ---
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+*.tfvars.json
+
+# --- Environment Variables & Sensitive Configs ---
+.env
+secret.txt
+credentials.csv
+
+# --- IDE/OS Artifacts ---
+.DS_Store
+Thumbs.db
+.vscode/
