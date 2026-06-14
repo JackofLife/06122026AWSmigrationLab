@@ -1,5 +1,3 @@
-Here is the comprehensive, structured engineering summary documenting our active sprint state.
-
 # Project State Document
 
 ## 1. Current Project Goal
@@ -14,36 +12,36 @@ The objective of this project is to construct a secure, end-to-end hybrid cloud 
 * **Source Guest Operating System:** Ubuntu Server 22.04 LTS (Optimized for native AWS kernel compatibility)
 * **Target Cloud Ingestion Plane:** AWS Application Migration Service (MGN)
 * **Target Cloud Networking Scaffold:** AWS VPC Infrastructure deployed via **Terraform (HCL)**
-* **Post-Migration Configuration Management:** **Ansible Core Engine** (YAML Playbooks)
-* **Local Management Suite:** Windows CLI / PowerShell, Git Bash, Visual Studio Code
+* **Post-Migration Configuration Management:** **Automation Bootstrap Engine** (Shell Scripts)
+* **Local Management Suite:** Windows CLI / PowerShell, Git Bash, WSL2 (Ubuntu), Visual Studio Code
 
 ---
 
 ## 3. Implemented Features
 
-* **Target Landing Zone Provisioning:** Programmatically deployed an isolated AWS VPC, including custom subnets (public staging), Internet Gateway routing structures, and restrictive Security Groups (ingress rules mapped strictly for TCP 22, 80, and replication endpoints) via Terraform.
+* **Target Landing Zone Provisioning:** Programmatically deployed an isolated AWS VPC, including custom subnets (public staging), Internet Gateway routing structures, and restrictive Security Groups (ingress rules mapped strictly for required administrative and replication endpoints) via Terraform.
 * **Segregated Identity Architecture:** Implemented strict Principle of Least Privilege across identity planes using programmatic-only (non-console) IAM service groups:
 * `Cloud-Infrastructure-Engineers` (Terraform workspace constraints)
 * `OnPrem-Migration-Agents` (`AWSApplicationMigrationAgentInstallationPolicy` least-privilege boundary)
 
 
-* **Replication Agent Injection:** Successfully compiled and attached the AWS MGN replication driver natively into the local Proxmox guest filesystem layer, initiating an authenticated, TLS-encrypted block stream over outbound ports 443 and 1500.
+* **Replication Agent Injection:** Successfully compiled and attached the AWS MGN replication driver natively into the local Proxmox guest filesystem layer, initiating an authenticated, TLS-encrypted block stream over outbound replication ports.
 * **Data Consistency & Checksum Validation:** Handled an asynchronous data plane disconnection state; executed an automated AWS block-level rescan pass to guarantee absolute data synchronization without block drift.
+* **Workload Virtual Image Conversion:** Triggered the migration engine to compile disk snapshots into a bootable cloud image and initialized the production compute host instance.
+* **Out-of-Band Automation Bootstrap Injection:** Successfully injected and executed a programmatic system post-migration hardening baseline via custom **EC2 User Data (Launch Template Version Override)**. This natively shifted the posture from an active over-the-network push configuration model to an automated, in-guest bootstrap execution layer at first boot.
+* **Out-of-Band Control-Plane Lifecycle Teardown:** Handled an asynchronous decoupling state driven by manual instance termination constraints in EC2. Executed a clean manual teardown of the ephemeral data-streaming interfaces, released provisioned Elastic IP allocations to prevent ongoing idle-resource billing, and cleanly terminated the managed Replication Server appliance directly via native EC2 target overrides.
 
 ---
 
 ## 4. Active Work-in-Progress
 
-* **Virtual Machine Image Conversion (Phase 3 Execution):** Currently initiating an isolated **AWS MGN Test Instance Launch** to command AWS back-end drivers to translate raw virtual disk slices into a bootable Amazon Machine Image (AMI).
-* **SSH Credentials Provisioning:** Generating an explicit Amazon EC2 RSA asymmetric key pair (`migration-ssh-key.pem`) to bind into the initializing cloud host for secure admin access.
+* **Portfolio Optimization & GitHub Synchronization:** Establishing a local `.gitignore` matrix to isolate active environment configuration definitions, keys inside WSL2 planes, and local project notes from public version control tracking. Preparing to stage, commit, and push the repository branches to showcase production readiness.
 
 ---
 
 ## 5. Upcoming Backlog
 
-* **Ansible Automated Optimization Sprint:** Execution of the `playbook.yml` configuration management engine against the target cloud EC2 instance's public IP to enforce the security baseline (Package updates, Apache verification, and disabling remote root SSH parameter exposures).
-* **Change Control Verification:** Formally marking the automated testing window as passed inside the migration hub and triggering the production **Finalize Cutover** directive to tear down staging replication compute assets.
-* **Portfolio Synchronization:** Establishing a local `.gitignore` matrix to isolate active environment keys from public tracking planes, and pushing the full code portfolio up to GitHub.
+* **Post-Mortem Interview Matrix Alignment:** Drafting the core architectural summary talking points mapping LVM resizing, environment variable stripping, isolated networking topologies, and asynchronous API mutations directly to target role engineering expectations.
 
 ---
 
@@ -52,6 +50,15 @@ The objective of this project is to construct a secure, end-to-end hybrid cloud 
 * *Resolved:* **Ubuntu LVM Default Partition Cap.** Fixed an issue where the Ubuntu installer allocated only 50% of the virtual disk to the active root mount. Resolved dynamically via native LVM storage resizing tools (`lvextend` and `resize2fs`).
 * *Resolved:* **Sudo Env-Var Filtering.** Addressed an environment configuration block where restrictive local `sudoers` security logic stripped out custom temporary processing directories (`TMPDIR`). Resolved by utilizing a persistent interactive root console shell (`sudo -i`).
 * *Resolved:* **Kernel Driver Mismatch (Ubuntu 24.04).** Bypassed an agent compilation exception driven by incompatible bleeding-edge Linux kernels by executing a structural pivot to a stable enterprise-standard Ubuntu 22.04 LTS baseline.
+* *Resolved:* **Isolated Target Egress Posture.** Resolved an issue where the target instance booted without a public routing point due to the underlying secure VPC definition. Fixed by attaching a dedicated Elastic IP directly to the workload to bridge configuration verification requirements.
+* *Resolved:* **AWS MGN State Machine Asynchronous Disconnect.** Addressed a total workspace unmapping drop in AWS MGN driven by terminating the cutover instance via the EC2 control plane. Mitigated through manual resource discovery, Elastic IP release pipelines, and manual out-of-band replication server environment cleanup.
+
+---
+
+## 7. Code Impact & State Tracking
+
+* **New Files Created:** Local storage of modified playbook logic and localized workspace execution backups within secure local staging directories.
+* **State/Database Changes:** Complete teardown of cloud-side infrastructure variables within the active AWS profile state. The compute instance, the MGN Replication Server, and the static public Elastic IP allocations have been dynamically purged and returned to the regional availability pool. Zero ongoing infrastructure costs are running against the root account boundary.
 
 ---
 
@@ -63,8 +70,8 @@ The objective of this project is to construct a secure, end-to-end hybrid cloud 
 An end-to-end infrastructure pipeline demonstrating the automated migration of a secure on-premises hypervisor workload into an AWS cloud-native environment.
 
 ## Project Highlights
-* **Infrastructure as Code:** Leverages Terraform to dynamically provision highly secure AWS VPC landing zones, establishing strict ingress parameters and network segmentation topologies.
+* **Infrastructure as Code:** Leverages Terraform to dynamically provision secure AWS VPC landing zones, establishing explicit ingress parameters and network segmentation topologies.
 * **Least-Privilege Secret Management:** Implements automated agent-based migrations utilizing decoupled, programmatic-only IAM credentials, strictly separating the infrastructure management control plane from the data replication plane.
-* **Automated Security Hardening:** Integrates Ansible configuration management playbooks to programmatically execute compliance audits and post-migration security optimizations directly upon workload cutover.
+* **Out-of-Band Bootstrap Hardening:** Integrates explicit cloud-init / EC2 User Data script hooks embedded into versioned EC2 Launch Templates to programmatically execute system optimizations, compliance parameters, and core service validation directly at initialization without requiring public network exposure.
 
 ```
